@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --citadel-blue: #2563eb;
+  --citadel-dark-blue: #1d4ed8;
+  --citadel-navy: #0f1f38;
+  --citadel-deep-navy: #080f1d;
+  --citadel-black: #050913;
+  --citadel-white: #ffffff;
+  --citadel-light-grey: #f1f5f9;
+  --citadel-medium-grey: #94a3b8;
+  --citadel-border: rgba(255, 255, 255, 0.12);
+  --citadel-border-subtle: rgba(255, 255, 255, 0.07);
+  --font-citadel-heading: 'Montserrat', system-ui, sans-serif;
+  --font-citadel-body: 'Montserrat', system-ui, sans-serif;
+  --font-citadel-highlight: 'Bebas Neue', system-ui, sans-serif;
+  --font-code: 'IBM Plex Mono', monospace;
+  --tracking-citadel-heading: 0.12em;
+}
+
+body {
+  background-color: var(--citadel-black);
+  color: var(--citadel-white);
+  font-family: var(--font-citadel-body);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+.font-citadel {
+  font-family: var(--font-citadel-body);
+}
+
+.font-bebas {
+  font-family: var(--font-citadel-highlight);
+  letter-spacing: 0.04em;
+}
+
+.font-code {
+  font-family: var(--font-code);
+}
+
+/* Citadel Heading Style */
+.citadel-heading {
+  font-family: var(--font-citadel-heading);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-citadel-heading);
+}
+
+/* Citadel Button Style */
+.citadel-btn-primary {
+  background-color: var(--citadel-blue);
+  color: #ffffff;
+  font-family: var(--font-citadel-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 4px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.citadel-btn-primary:hover {
+  background-color: var(--citadel-dark-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+}
+
+.citadel-btn-secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid var(--citadel-border);
+  font-family: var(--font-citadel-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 4px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.citadel-btn-secondary:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Citadel Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-citadel-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-citadel-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Citadel Card Styling */
+.citadel-card {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--citadel-border);
+  border-radius: 6px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.citadel-card:hover {
+  border-color: rgba(37, 99, 235, 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 30px rgba(37, 99, 235, 0.15);
+}
+
+/* Citadel Hero Background Vignette & Grid */
+.citadel-hero-overlay {
+  background: radial-gradient(circle at center, rgba(15, 31, 56, 0.4) 0%, rgba(5, 9, 19, 0.95) 85%);
+}
+
+.citadel-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Smooth Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080f1d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
